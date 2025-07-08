@@ -1,5 +1,7 @@
 import 'package:e_commarce_v2_flutter/controller/category_controller.dart';
+import 'package:e_commarce_v2_flutter/controller/productList_byCategoryID.dart';
 import 'package:e_commarce_v2_flutter/views/category/widget/cart_category_widget.dart';
+import 'package:e_commarce_v2_flutter/views/product/productList_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -37,8 +39,12 @@ class CategoryScreen extends StatelessWidget {
                     return Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: card_category_widget(
-                        images: '',
+                        images: category.image,
                         categoryName: category.categoryName,
+                        onAdd: () {
+                          Navigator.pushNamed(context, ProductlistScreen.name,
+                              arguments: category.Id);
+                        },
                       ),
                     );
                   });
